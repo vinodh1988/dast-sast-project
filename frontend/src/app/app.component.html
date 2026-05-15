@@ -1,0 +1,17 @@
+<main class="page-shell">
+  <section class="hero-card">
+    <p class="eyebrow">Angular + Java + GitLab CI</p>
+    <h1>Simple frontend with a backend call</h1>
+    <p class="summary">
+      This Angular app is containerized, tested, scanned, and ready for DAST against the same origin API proxy.
+    </p>
+
+    <div class="status-card">
+      <span class="status-label">Backend response</span>
+      <h2>{{ message }}</h2>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+
+    <button type="button" class="refresh-button" (click)="reload()">Refresh message</button>
+  </section>
+</main>
