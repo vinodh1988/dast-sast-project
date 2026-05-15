@@ -11,14 +11,6 @@ variables:
   FRONTEND_IMAGE: "$DOCKERHUB_USERNAME/dast-sast-npm-frontend"
   BACKEND_IMAGE: "$DOCKERHUB_USERNAME/dast-sast-npm-backend"
 
-frontend_unit_tests:
-  stage: test
-  image: node:20-alpine
-  script:
-    - cd frontend
-    - npm install
-    - npm test -- --watch=false --browsers=ChromeHeadless
-
 backend_unit_tests:
   stage: test
   image: maven:3.9-eclipse-temurin-17

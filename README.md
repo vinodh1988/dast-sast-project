@@ -4,7 +4,7 @@ This repo contains a simple Angular frontend and Spring Boot backend that are:
 - containerized with Docker
 - pushed to DockerHub from GitLab CI
 - scanned with SAST and DAST jobs
-- covered by unit tests on both stacks
+- covered by backend unit tests
 
 ## Structure
 - frontend - Angular app that calls the backend through the Nginx API proxy
@@ -27,13 +27,6 @@ Open:
 - Backend: http://localhost:8080/api/hello
 
 ## Unit tests
-Frontend:
-```bash
-cd frontend
-npm install
-npm test
-```
-
 Backend:
 ```bash
 cd backend
@@ -41,7 +34,7 @@ mvn test
 ```
 
 ## Pipeline overview
-- test: runs Angular and Maven unit tests
+- test: runs backend Maven unit tests
 - sast: runs Semgrep and publishes a GitLab SAST report
 - build: logs in to DockerHub and pushes frontend and backend images
 - dast: starts the containers locally and scans the frontend with OWASP ZAP baseline
